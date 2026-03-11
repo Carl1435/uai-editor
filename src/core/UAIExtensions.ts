@@ -21,9 +21,9 @@ import { TextAlign } from "@tiptap/extension-text-align";
 import { TextStyle } from "@tiptap/extension-text-style";
 import { Underline } from "@tiptap/extension-underline";
 
-import { Export } from '@tiptap-pro/extension-export';
-import { Mathematics } from '@tiptap-pro/extension-mathematics';
-import { TableOfContents, getHierarchicalIndexes } from '@tiptap-pro/extension-table-of-contents'
+// import { Export } from '@tiptap-pro/extension-export';
+// import { Mathematics } from '@tiptap-pro/extension-mathematics';
+// import { TableOfContents, getHierarchicalIndexes } from '@tiptap-pro/extension-table-of-contents'
 
 import { UAIEditor, UAIEditorOptions } from "./UAIEditor";
 import Audio from "../extensions/Audio.ts";
@@ -239,10 +239,10 @@ export const allExtensions = (uaiEditor: UAIEditor, _options: UAIEditorOptions):
         BulletList,
         CharacterCount,
         Color,
-        Export.configure({
-            appId: process.env.TIPTAP_APP_ID,
-            token: process.env.TIPTAP_JWT_TOKEN,
-        }),
+        // Export.configure({
+        //     appId: process.env.TIPTAP_APP_ID,
+        //     token: process.env.TIPTAP_JWT_TOKEN,
+        // }),
         File,
         FontFamily,
         FontSize.configure({
@@ -255,12 +255,12 @@ export const allExtensions = (uaiEditor: UAIEditor, _options: UAIEditorOptions):
         Indent,
         LineHeight,
         Link,
-        Mathematics.configure({
-            shouldRender: (state, pos, node) => {
-                const $pos = state.doc.resolve(pos)
-                return node.type.name === 'text' && $pos.parent.type.name !== 'codeBlock'
-            }
-        }),
+        // Mathematics.configure({
+        //     shouldRender: (state, pos, node) => {
+        //         const $pos = state.doc.resolve(pos)
+        //         return node.type.name === 'text' && $pos.parent.type.name !== 'codeBlock'
+        //     }
+        // }),
         NodeAlign,
         OrderedList,
         QuickCommand,
@@ -279,18 +279,18 @@ export const allExtensions = (uaiEditor: UAIEditor, _options: UAIEditorOptions):
         TableCell,
         TableHeader,
         TableRow,
-        TableOfContents.configure({
-            getIndex: getHierarchicalIndexes,
-            onUpdate: (content) => {
-                uaiEditor.tableOfContents = content;
-                uaiEditor.tocContainer.renderContents(uaiEditor);
-            },
-            scrollParent: () =>
-                document.querySelector(
-                    ".uai-main",
-                ) as HTMLElement,
-            getId: () => uuid(),
-        }),
+        // TableOfContents.configure({
+        //     getIndex: getHierarchicalIndexes,
+        //     onUpdate: (content) => {
+        //         uaiEditor.tableOfContents = content;
+        //         uaiEditor.tocContainer.renderContents(uaiEditor);
+        //     },
+        //     scrollParent: () =>
+        //         document.querySelector(
+        //             ".uai-main",
+        //         ) as HTMLElement,
+        //     getId: () => uuid(),
+        // }),
         TaskList,
         TaskItem.configure({
             nested: true,

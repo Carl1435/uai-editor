@@ -127,6 +127,10 @@ export type UAIEditorOptions = {
                 text2image?: Record<string, Text2ImageConfig>,
             },
             commands?: AICommand[]
+        },
+        format?: {
+            models?: Record<string, AIChatConfig>,
+            commands?: AICommand[],
         }
     }
 }
@@ -224,6 +228,7 @@ export class UAIEditor {
 
     constructor(customOptions: UAIEditorOptions) {
         // 使用默认的选项初始化编辑器选项
+        console.log(customOptions)
         this.options = {
             element: customOptions.element,
             content: customOptions.content,
@@ -323,6 +328,10 @@ export class UAIEditor {
                         text2image: customOptions.ai?.image?.models?.text2image,
                     },
                     commands: customOptions.ai?.image?.commands ?? defaultImageCommands
+                },
+                format: {
+                    models: customOptions.ai?.format?.models,
+                    commands: customOptions.ai?.format?.commands
                 }
             }
         };

@@ -84,6 +84,7 @@ import { ExportImage } from "./export/ExportImage.ts";
 
 import { ToggleChat } from "./ai/ToggleChat.ts";
 import { ToggleImage } from "./ai/ToggleImage.ts";
+import { ToggleFormat } from "./ai/ToggleFormat.ts";
 
 /**
  * 经典菜单栏
@@ -203,6 +204,7 @@ export class Ribbon extends HTMLElement implements UAIEditorEventListener {
     // 人工智能菜单
     aiMenuToggleChat!: ToggleChat;
     aiMenuToggleImage!: ToggleImage;
+    aiMenuToggleFormat!: ToggleFormat;
 
     constructor(defaultToolbarMenus: Record<string, any>[]) {
         super();
@@ -505,6 +507,9 @@ export class Ribbon extends HTMLElement implements UAIEditorEventListener {
 
         this.aiMenuToggleImage = new ToggleImage({ menuType: "button", enable: true, huge: true, hideText: false });
         this.eventComponents.push(this.aiMenuToggleImage);
+
+        this.aiMenuToggleFormat = new ToggleFormat({ menuType: "button", enable: true, huge: true, hideText: false });
+        this.eventComponents.push(this.aiMenuToggleFormat);
     }
 
     /**
@@ -819,5 +824,6 @@ export class Ribbon extends HTMLElement implements UAIEditorEventListener {
         this.ribbonMenuAIGroup.appendChild(group1);
         group1.appendChild(this.aiMenuToggleChat);
         group1.appendChild(this.aiMenuToggleImage);
+        group1.appendChild(this.aiMenuToggleFormat);
     }
 }

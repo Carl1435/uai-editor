@@ -155,11 +155,15 @@ export class ImageContainer extends HTMLElement implements UAIEditorEventListene
             // 获取选中的模型的配置信息
             this.modelConfig = options.ai!.image!.models!.text2image![model];
             // 根据模型配置信息初始化一个客户端
-            this.client = new OpenAI({
-                baseURL: this.modelConfig.baseUrl,
-                apiKey: this.modelConfig.apiKey,
-                dangerouslyAllowBrowser: true,
-            });
+            if (this.modelConfig.apiKey) {
+                this.client = new OpenAI({
+                    baseURL: this.modelConfig.baseUrl,
+                    apiKey: this.modelConfig.apiKey,
+                    dangerouslyAllowBrowser: true,
+                });
+            } else {
+                console.warn('OpenAI API key is missing. Please configure it in the AI settings.');
+            }
             // 定义模型选择的改变事件，当重新选择了对话模型，则需要重新创建一个客户端
             this.modelSelect.addEventListener("change", () => {
                 // 获取当前选中的模型
@@ -167,11 +171,16 @@ export class ImageContainer extends HTMLElement implements UAIEditorEventListene
                 // 获取选中的模型的配置信息
                 this.modelConfig = options.ai!.image!.models!.text2image![model];
                 // 根据模型配置信息初始化一个客户端
-                this.client = new OpenAI({
-                    baseURL: this.modelConfig.baseUrl,
-                    apiKey: this.modelConfig.apiKey,
-                    dangerouslyAllowBrowser: true,
-                });
+                if (this.modelConfig.apiKey) {
+                    this.client = new OpenAI({
+                        baseURL: this.modelConfig.baseUrl,
+                        apiKey: this.modelConfig.apiKey,
+                        dangerouslyAllowBrowser: true,
+                    });
+                } else {
+                    console.warn('OpenAI API key is missing. Please configure it in the AI settings.');
+                    this.client = undefined;
+                }
             })
         }
     }
@@ -302,7 +311,12 @@ export class ImageContainer extends HTMLElement implements UAIEditorEventListene
                     botBubbleDiv.innerHTML = `<img src=${response.images[0].url ?? response.images[0].b64_json ?? response.images[0]} />`;
                 }
                 this.content.scrollTop = this.content.scrollHeight;
+            }).catch(error => {
+                console.error('Error during API call:', error);
+                // botBubbleDiv.innerHTML = `Error: ${error.message}`;
             });
+        } else {
+            // botBubbleDiv.innerHTML = 'Error: API key is missing. Please configure it in the AI settings.';
         }
     }
 }

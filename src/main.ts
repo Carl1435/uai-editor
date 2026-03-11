@@ -165,6 +165,16 @@ npm i @uai-team/uai-editor
                     },
                 }
             }
+        },
+        format: {
+            models: {
+                "default": {
+                    modelType: 'openai',
+                    baseUrl: 'http://172.0.161.37:30509/v1', // images/generations
+                    apiKey: process.env.CHATGLM_APIKEY,
+                    model: 'Qwen2.5-7B'
+                },
+            }
         }
     }
 })

@@ -95,6 +95,7 @@ import { ExportImage } from "./menus/toolbar/export/ExportImage.ts";
 
 import { ToggleChat } from "./menus/toolbar/ai/ToggleChat.ts";
 import { ToggleImage } from "./menus/toolbar/ai/ToggleImage.ts";
+import { ToggleFormat } from "./menus/toolbar/ai/ToggleFormat.ts";
 
 import { TextSelectionBubbleMenu } from "./menus/bubble/TextSelectionBubbleMenu.ts";
 
@@ -209,6 +210,7 @@ defineCustomElement('uai-editor-export-menu-image', ExportImage);
 
 defineCustomElement('uai-editor-ai-menu-toggle-chat', ToggleChat);
 defineCustomElement('uai-editor-ai-menu-toggle-image', ToggleImage);
+defineCustomElement('uai-editor-ai-menu-toggle-format', ToggleFormat);
 
 defineCustomElement('uai-editor-statusbar-menu-character-count', CharacterCount);
 
